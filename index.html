@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PROF II - Syllabus Tracker</title>
+<meta name="claude:search" content="A syllabus tracker for second-year MBBS Pathology, Pharmacology and Microbiology. Tick off units and topics for Paper I and Paper II see a countdown to each exam, and watch three progress rings fill. Liquid glass design in white, black and blue.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{
+ --bg:#f4f5f8;--ink:#000;--mute:#63666e;--blue:#0071e3;--blue2:#5eb0ff;--mono:#1d1d1f;
+ --glass:rgba(255,255,255,.58);--edge:rgba(255,255,255,.9);--line:rgba(0,0,0,.08);--hover:rgba(0,113,227,.07);
+ --shadow:0 1px 2px rgba(0,20,60,.05),0 18px 50px -22px rgba(0,30,90,.28);
+ --orb1:rgba(0,113,227,.34);--orb2:rgba(94,176,255,.40);--orb3:rgba(0,0,0,.10);
+ --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.45,.5,1);
+ color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#000;--ink:#f5f5f7;--mute:#9a9da6;--blue:#0a84ff;--blue2:#79c0ff;--mono:#f5f5f7;
+ --glass:rgba(34,36,42,.55);--edge:rgba(255,255,255,.13);--line:rgba(255,255,255,.09);--hover:rgba(10,132,255,.14);
+ --shadow:0 24px 60px -30px rgba(0,0,0,.9);--orb1:rgba(10,132,255,.38);--orb2:rgba(40,90,200,.30);--orb3:rgba(255,255,255,.06);color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#000;--ink:#f5f5f7;--mute:#9a9da6;--blue:#0a84ff;--blue2:#79c0ff;--mono:#f5f5f7;
+ --glass:rgba(34,36,42,.55);--edge:rgba(255,255,255,.13);--line:rgba(255,255,255,.09);--hover:rgba(10,132,255,.14);
+ --shadow:0 24px 60px -30px rgba(0,0,0,.9);--orb1:rgba(10,132,255,.38);--orb2:rgba(40,90,200,.30);--orb3:rgba(255,255,255,.06);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PROF II">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f5f8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<style>input{font-size:16px}</style>
+</head>
+<body>
+<style>
+.orbs{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.orbs i{position:absolute;border-radius:50%;filter:blur(60px);animation:drift 26s ease-in-out infinite alternate}
+.orbs i:nth-child(1){width:44vmax;height:44vmax;background:var(--orb1);left:-14vmax;top:-12vmax}
+.orbs i:nth-child(2){width:34vmax;height:34vmax;background:var(--orb2);right:-10vmax;top:28vh;animation-delay:-9s}
+.orbs i:nth-child(3){width:30vmax;height:30vmax;background:var(--orb3);left:22vw;bottom:-16vmax;animation-delay:-17s}
+@keyframes drift{to{transform:translate(6vw,7vh) scale(1.12)}}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 18px calc(90px + env(safe-area-inset-bottom))}
+.glass{position:relative;background:var(--glass);backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%);box-shadow:var(--shadow),inset 0 1px 0 var(--edge),inset 0 0 0 .5px var(--edge);isolation:isolate}
+header.glass{position:sticky;top:calc(10px + env(safe-area-inset-top));z-index:20;display:flex;align-items:center;gap:8px;border-radius:999px;padding:7px 8px 7px 20px}
+header h1{font-size:17px;letter-spacing:-.02em;font-weight:650;white-space:nowrap}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;flex:0 1 250px;min-width:0;background:var(--line);border-radius:999px;padding:0 13px;height:36px;transition:flex-basis .45s var(--ease),box-shadow .25s}
+.search:focus-within{flex-basis:380px;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 35%,transparent)}
+.search input{border:0;background:none;outline:0;width:100%;min-width:0}
+.search svg{flex:none;color:var(--mute)}
+.icon{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;transition:background .2s,transform .35s var(--spring)}
+.icon:hover{background:var(--hover);transform:scale(1.1)}.icon:active{transform:scale(.9)}
+@media(max-width:620px){header.glass{flex-wrap:wrap;border-radius:26px;padding:8px}header h1{font-size:16px;padding-left:10px;margin-right:auto}.search,.search:focus-within{order:5;flex:1 0 100%}}
+.menu{position:absolute;right:8px;top:calc(100% + 8px);border-radius:18px;padding:6px;min-width:220px;display:grid;transform-origin:top right;transition:.3s var(--spring);background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.menu[data-open="false"]{opacity:0;transform:scale(.7);visibility:hidden}
+.menu button{text-align:left;padding:9px 12px;border-radius:12px}
+.menu button:hover{background:var(--blue);color:#fff}
+.menu p{font-size:12px;color:var(--mute);padding:8px 12px 4px;border-top:1px solid var(--line);margin-top:4px}
+</style>
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="wrap">
+<header class="glass">
+ <h1>PROF II - Syllabus Tracker</h1>
+ <label class="search"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><input id="q" type="search" placeholder="Search topics" aria-label="Search topics" autocomplete="off"></label>
+ <button class="icon" id="theme" aria-label="Switch light or dark"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 2a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+ <button class="icon" id="more" aria-label="Backup options" aria-expanded="false"><svg width="18" height="4" viewBox="0 0 18 4" fill="currentColor"><circle cx="2" cy="2" r="1.8"/><circle cx="9" cy="2" r="1.8"/><circle cx="16" cy="2" r="1.8"/></svg></button>
+ <div class="menu glass" id="menu" data-open="false">
+  <button id="export">Download a backup</button>
+  <button id="import">Restore from backup</button>
+  <p id="status" role="status">Loading your progress…</p>
+ </div>
+ <input type="file" id="file" accept=".json,application/json" hidden>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;border-radius:34px;padding:32px 36px;margin-top:22px}
+.rings{position:relative;width:236px;height:236px}
+.rings svg{transform:rotate(-90deg);overflow:visible}
+.rings circle{fill:none;stroke-width:17;stroke-linecap:round;transition:stroke-dashoffset 1.1s var(--ease),stroke-width .3s var(--spring),opacity .3s}
+.rings .track{opacity:.13}
+.rings.f0 g:not(.r0),.rings.f1 g:not(.r1),.rings.f2 g:not(.r2){opacity:.28}
+.rings g{transition:opacity .3s}
+.rings.f0 .r0 circle,.rings.f1 .r1 circle,.rings.f2 .r2 circle{stroke-width:20}
+.pct{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.pct b{font-size:36px;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
+.pct span{font-size:12px;color:var(--mute);margin-top:3px}
+.legend{display:grid;gap:4px}
+.legend button{display:grid;grid-template-columns:12px 1fr auto;gap:14px;align-items:center;text-align:left;padding:13px 16px;border-radius:18px;transition:background .25s,transform .4s var(--spring)}
+.legend button:hover{background:var(--hover);transform:translateX(6px)}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.legend strong{font-size:19px;font-weight:600;letter-spacing:-.02em;display:block}
+.legend small{color:var(--mute);font-size:13px}
+.legend em{font-style:normal;font-size:24px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+@media(max-width:680px){.hero{grid-template-columns:1fr;justify-items:center;gap:20px;padding:26px 14px 14px}.legend{width:100%}}
+</style>
+<style>
+.hello{margin:30px 6px 0;font-size:clamp(28px,5vw,40px);font-weight:700;letter-spacing:-.035em;line-height:1.2;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.28em}
+.hello input{font:inherit;letter-spacing:inherit;color:var(--blue);background:none;border:0;border-bottom:2px solid transparent;outline:0;min-width:3ch;max-width:100%;field-sizing:content;transition:border-color .25s}
+.hello input::placeholder{color:color-mix(in srgb,var(--mute) 70%,transparent)}
+.hello input:hover{border-color:var(--line)}.hello input:focus{border-color:var(--blue)}
+.sub{margin:4px 6px 0;color:var(--mute);font-size:16px}
+.exams{margin-top:18px;border-radius:30px;padding:8px;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.exam{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px 13px 12px;border-radius:22px;min-width:0;transition:background .25s,transform .4s var(--spring),color .25s}
+.exam:hover{background:var(--hover);transform:translateY(-4px)}.exam:active{transform:scale(.96)}
+.exam strong{font-size:14px;font-weight:600}
+.exam small{font-size:12px;color:var(--mute);white-space:nowrap}
+.exam b{font-size:36px;font-weight:700;letter-spacing:-.05em;line-height:1.15;font-variant-numeric:tabular-nums;margin-top:8px}
+.exam .bar{display:block;width:100%;margin-top:8px}
+.exam.next{background:var(--blue);color:#fff}
+.exam.next small{color:rgba(255,255,255,.85)}
+.exam.next .bar{background:rgba(255,255,255,.3)}.exam.next .bar i{background:#fff}
+.exam.past{opacity:.45}
+@media(max-width:860px){.exams{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.exams{grid-template-columns:repeat(2,1fr)}.exam .bar{display:block}}
+</style>
+<h2 class="hello"><span id="greet">Hello,</span><input id="name" maxlength="30" placeholder="your name" aria-label="Your name" autocomplete="given-name" enterkeyhint="done"></h2>
+<p class="sub" id="nextline"></p>
+<section class="exams glass" id="exams" aria-label="Exam countdown"></section>
+
+<section class="hero glass" aria-label="Overall progress">
+ <div class="rings" id="rings"><svg width="236" height="236" viewBox="0 0 236 236" id="ringsvg"></svg><div class="pct"><b id="pct">0%</b><span id="count"></span></div></div>
+ <div class="legend" id="legend"></div>
+</section>
+
+<style>
+.controls{position:sticky;top:calc(68px + env(safe-area-inset-top));z-index:10;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:22px 0 18px}
+.seg{display:flex;border-radius:999px;padding:4px;max-width:100%}
+.seg button{position:relative;z-index:1;padding:8px 17px;border-radius:999px;font-weight:550;font-size:14px;white-space:nowrap;transition:color .3s,opacity .2s}
+.seg button:hover{opacity:.65}
+.seg button[aria-pressed="true"]{color:#fff;opacity:1}
+.lens{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--blue) 82%,#fff),var(--blue));box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -2px 6px rgba(0,30,120,.25),0 6px 16px -6px var(--blue);width:0}
+#subjects{flex:none}
+.right{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:620px){.controls{position:static}.seg button{padding:8px 12px;font-size:13px}#subjects{width:100%}#subjects button{flex:1;padding-inline:4px}}
+</style>
+<div class="controls">
+ <div class="seg glass" id="subjects" role="group" aria-label="Subject"></div>
+ <div class="right">
+  <div class="seg glass" id="papers" role="group" aria-label="Paper"></div>
+  <div class="seg glass" id="filters" role="group" aria-label="Show"></div>
+ </div>
+</div>
+
+<style>
+.group{border-radius:28px;padding:6px;margin-bottom:18px}
+.group h2{font-size:13px;font-weight:600;color:var(--mute);padding:12px 16px 4px}
+.unit+.unit{border-top:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:14px;border-radius:20px;padding:0 14px;transition:background .25s}
+.head:hover{background:var(--hover)}
+.open{flex:1;display:flex;align-items:center;gap:14px;text-align:left;padding:17px 0;min-width:0}
+.open .t{flex:1;min-width:0;font-size:17px;font-weight:600;letter-spacing:-.015em;transition:transform .35s var(--ease)}
+.head:hover .t{transform:translateX(3px)}
+.n{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{width:74px;height:5px;border-radius:9px;background:var(--line);overflow:hidden;flex:none}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:9px;transform-origin:left;transition:transform .6s var(--ease)}
+.chev{flex:none;color:var(--mute);transition:transform .4s var(--spring)}
+.unit.is-open .chev{transform:rotate(90deg)}
+.chk{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.6px color-mix(in srgb,var(--mute) 55%,transparent);transition:background .25s,box-shadow .25s,transform .4s var(--spring)}
+.chk svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .35s var(--ease) .05s}
+.chk:hover,.topic:hover .chk{transform:scale(1.12);box-shadow:inset 0 0 0 1.8px var(--blue)}
+[aria-checked="true"]>.chk,.chk[aria-checked="true"]{background:var(--blue);box-shadow:none}
+[aria-checked="true"]>.chk svg,.chk[aria-checked="true"] svg{stroke-dashoffset:0}
+.chk[aria-checked="mixed"]{box-shadow:inset 0 0 0 1.8px var(--blue)}
+.chk[aria-checked="mixed"]::before{content:"";width:10px;height:2.5px;border-radius:2px;background:var(--blue)}
+.chk[aria-checked="mixed"] svg{display:none}
+.pop{animation:pop .5s var(--spring)}
+@keyframes pop{40%{transform:scale(1.35)}}
+.ripple{position:absolute;width:26px;height:26px;border-radius:50%;border:2px solid var(--blue);pointer-events:none;animation:rip .6s var(--ease) forwards}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+.body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--ease),visibility .45s}
+.unit.is-open .body{grid-template-rows:1fr;visibility:visible}
+.body>div{overflow:hidden;min-height:0}
+.topics{padding:0 8px 12px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:2px 8px}
+.topic{position:relative;display:flex;align-items:center;gap:13px;text-align:left;padding:10px 12px;border-radius:14px;transition:background .2s,transform .3s var(--spring)}
+.topic:hover{background:var(--hover)}.topic:active{transform:scale(.975)}
+.topic .chk{width:22px;height:22px}
+.topic .t{background:linear-gradient(currentColor,currentColor) no-repeat 0 55%/0 1px;transition:color .3s,background-size .4s var(--ease);display:inline}
+.topic[aria-checked="true"] .t{color:var(--mute);background-size:100% 1px}
+.unit.complete .open .t{color:var(--blue)}
+.enter{animation:enter .45s var(--ease) backwards;animation-delay:calc(var(--i)*30ms)}
+@keyframes enter{from{opacity:0;transform:translateY(10px) scale(.99)}}
+.empty{text-align:center;padding:44px 20px;color:var(--mute);border-radius:28px}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:16px;align-items:center;border-radius:999px;padding:9px 10px 9px 20px;width:max-content;max-width:calc(100vw - 28px);transform:translate(-50%,0);transition:transform .45s var(--spring),opacity .3s,visibility .3s}
+.toast[data-open="false"]{transform:translate(-50%,40px) scale(.9);opacity:0;visibility:hidden}
+.toast button{background:var(--blue);color:#fff;border-radius:999px;padding:6px 15px;font-weight:600}
+.toast button:hover{filter:brightness(1.12)}
+@media(max-width:560px){.bar{display:none}.topics{padding-left:14px}.head{gap:10px;padding:0 10px}.open{gap:10px}.open .t{font-size:16px}}
+</style>
+<main id="list"></main>
+</div>
+<div class="toast glass" id="toast" data-open="false" role="status" style="position:fixed"><span id="msg"></span><button id="undo">Undo</button></div>
+
+<script>
+const DATA=[{"name":"Pathology","papers":[{"name":"Paper I","units":[{"id":"pathology.paper-i.cell-injury","name":"Cell Injury","topics":[["pathology.paper-i.cell-injury.cellular-injury","Cellular Injury"],["pathology.paper-i.cell-injury.apoptosis","Apoptosis"],["pathology.paper-i.cell-injury.necrosis","Necrosis"],["pathology.paper-i.cell-injury.cellular-adaptation","Cellular Adaptation"],["pathology.paper-i.cell-injury.intracellular-accumulations-calcifications","Intracellular Accumulations & Calcifications"]]},{"id":"pathology.paper-i.inflammation","name":"Inflammation","topics":[["pathology.paper-i.inflammation.acute-inflammation","Acute Inflammation"],["pathology.paper-i.inflammation.inflammatory-mediators","Inflammatory Mediators"],["pathology.paper-i.inflammation.chronic-inflammation-granulomas","Chronic Inflammation & Granulomas"],["pathology.paper-i.inflammation.wound-healing","Wound Healing"]]},{"id":"pathology.paper-i.genetics","name":"Genetics","topics":[["pathology.paper-i.genetics.introduction","Introduction"],["pathology.paper-i.genetics.mendelian-disorders","Mendelian Disorders"],["pathology.paper-i.genetics.chromosomal-disorders","Chromosomal Disorders"],["pathology.paper-i.genetics.diagnosis-of-genetic-disorders","Diagnosis of Genetic Disorders"],["pathology.paper-i.genetics.miscellaneous-concepts","Miscellaneous Concepts"]]},{"id":"pathology.paper-i.neoplasia","name":"Neoplasia","topics":[["pathology.paper-i.neoplasia.classification","Classification"],["pathology.paper-i.neoplasia.features-of-neoplasia","Features of Neoplasia"],["pathology.paper-i.neoplasia.fundamentals-1","Fundamentals - 1"],["pathology.paper-i.neoplasia.fundamentals-2","Fundamentals - 2"],["pathology.paper-i.neoplasia.etiology","Etiology"],["pathology.paper-i.neoplasia.diagnosis-of-tumor-paraneoplastic-syndromes","Diagnosis of Tumor & Paraneoplastic Syndromes"]]},{"id":"pathology.paper-i.rbc","name":"RBC","topics":[["pathology.paper-i.rbc.introduction-to-hematology","Introduction to Hematology"],["pathology.paper-i.rbc.microcytic-hypochromic-anemia","Microcytic Hypochromic Anemia"],["pathology.paper-i.rbc.macrocytic-hypochromic-anemia","Macrocytic Hypochromic Anemia"],["pathology.paper-i.rbc.hemolytic-anemias","Hemolytic Anemias"],["pathology.paper-i.rbc.hemoglobinopathies","Hemoglobinopathies"],["pathology.paper-i.rbc.auto-immune-hemolytic-anemia","Auto-Immune Hemolytic Anemia"]]},{"id":"pathology.paper-i.wbc","name":"WBC","topics":[["pathology.paper-i.wbc.basics-of-wbc","Basics of WBC"],["pathology.paper-i.wbc.all-and-aml","ALL and AML"],["pathology.paper-i.wbc.cll-and-cml","CLL and CML"],["pathology.paper-i.wbc.hodgkin-s-non-hodgkin-s-lymphoma","Hodgkin's & Non-Hodgkin's Lymphoma"],["pathology.paper-i.wbc.chronic-myeloproliferative-disorders-and-myelodysplastic-syndromes","Chronic Myeloproliferative Disorders and Myelodysplastic Syndromes"],["pathology.paper-i.wbc.plasma-cell-dyscrasia","Plasma Cell Dyscrasia"]]},{"id":"pathology.paper-i.platelets","name":"Platelets","topics":[["pathology.paper-i.platelets.coagulation-bleeding-disorders","Coagulation & Bleeding Disorders"],["pathology.paper-i.platelets.special-tests-for-platelet-functions","Special Tests for Platelet Functions"]]}]},{"name":"Paper II","units":[{"id":"pathology.paper-ii.cardiovascular-pathology","name":"Cardiovascular Pathology","topics":[["pathology.paper-ii.cardiovascular-pathology.vasculitis","Vasculitis"],["pathology.paper-ii.cardiovascular-pathology.sclerosis-and-vascular-tumors","Sclerosis and Vascular Tumors"],["pathology.paper-ii.cardiovascular-pathology.carditis","Carditis"],["pathology.paper-ii.cardiovascular-pathology.ischemic-heart-disease-myocardial-infarction","Ischemic Heart Disease & Myocardial Infarction"],["pathology.paper-ii.cardiovascular-pathology.cardiomyopathy-cardiac-tumors","Cardiomyopathy & Cardiac Tumors"]]},{"id":"pathology.paper-ii.respiratory-pathology","name":"Respiratory Pathology","topics":[["pathology.paper-ii.respiratory-pathology.obstructive-lung-diseases","Obstructive Lung Diseases"],["pathology.paper-ii.respiratory-pathology.restrictive-lung-diseases","Restrictive Lung Diseases"],["pathology.paper-ii.respiratory-pathology.pulmonary-infections-pulmonary-hypertension-and-ards","Pulmonary Infections / Pulmonary Hypertension and ARDS"],["pathology.paper-ii.respiratory-pathology.pulmonary-tumors","Pulmonary Tumors"]]},{"id":"pathology.paper-ii.gi-pathology","name":"GI Pathology","topics":[["pathology.paper-ii.gi-pathology.esophagus","Esophagus"],["pathology.paper-ii.gi-pathology.stomach","Stomach"],["pathology.paper-ii.gi-pathology.malabsorption-syndrome-ulcers-of-intestine-and-inflammatory-bowel-disease","Malabsorption Syndrome - Ulcers of Intestine and Inflammatory Bowel Disease"],["pathology.paper-ii.gi-pathology.polyps-and-intestinal-carcinoma","Polyps and Intestinal Carcinoma"]]},{"id":"pathology.paper-ii.liver-gall-bladder-pancreas-pathology","name":"Liver, Gall Bladder & Pancreas Pathology","topics":[["pathology.paper-ii.liver-gall-bladder-pancreas-pathology.hepatobiliary-pathology","Hepatobiliary Pathology"],["pathology.paper-ii.liver-gall-bladder-pancreas-pathology.liver-cirrhosis-tumors-miscellaneous-topics","Liver Cirrhosis - Tumors & Miscellaneous Topics"]]},{"id":"pathology.paper-ii.renal-pathology","name":"Renal Pathology","topics":[["pathology.paper-ii.renal-pathology.introduction-cystic-disease-of-kidney","Introduction & Cystic Disease of Kidney"],["pathology.paper-ii.renal-pathology.nephritic-syndrome","Nephritic Syndrome"],["pathology.paper-ii.renal-pathology.nephrotic-syndrome","Nephrotic Syndrome"],["pathology.paper-ii.renal-pathology.renal-tumors","Renal Tumors"]]},{"id":"pathology.paper-ii.endocrine-pathology","name":"Endocrine Pathology","topics":[["pathology.paper-ii.endocrine-pathology.thyroid-glands-tumors","Thyroid Glands & Tumors"],["pathology.paper-ii.endocrine-pathology.parathyroid-adrenal-pituitary-gland","Parathyroid - Adrenal & Pituitary Gland"]]},{"id":"pathology.paper-ii.cns-pathology","name":"CNS Pathology","topics":[["pathology.paper-ii.cns-pathology.basics-of-cns","Basics of CNS"],["pathology.paper-ii.cns-pathology.brain-tumors","Brain Tumors"]]},{"id":"pathology.paper-ii.bone-soft-tissue-pathology","name":"Bone & Soft Tissue Pathology","topics":[]},{"id":"pathology.paper-ii.skin-pathology","name":"Skin Pathology","topics":[]},{"id":"pathology.paper-ii.salivary","name":"Salivary","topics":[]}]}]},{"name":"Pharmacology","papers":[{"name":"Paper I","units":[{"id":"pharmacology.paper-i.general-pharmacology","name":"General Pharmacology","topics":[]},{"id":"pharmacology.paper-i.ans-pharmacology","name":"ANS Pharmacology","topics":[["pharmacology.paper-i.ans-pharmacology.cholinergic-drugs-anticholinergics","Cholinergic Drugs & Anticholinergics"],["pharmacology.paper-i.ans-pharmacology.adrenergic-drugs-non-adrenergic-drugs","Adrenergic Drugs & Non-Adrenergic Drugs"],["pharmacology.paper-i.ans-pharmacology.drugs-for-glaucoma","Drugs for Glaucoma"]]},{"id":"pharmacology.paper-i.respiratory-pharmacology","name":"Respiratory Pharmacology","topics":[["pharmacology.paper-i.respiratory-pharmacology.respiratory-system","Respiratory System"],["pharmacology.paper-i.respiratory-pharmacology.asthma-copd","Asthma & COPD"]]},{"id":"pharmacology.paper-i.renal-pharmacology","name":"Renal Pharmacology","topics":[["pharmacology.paper-i.renal-pharmacology.diuretics","Diuretics"],["pharmacology.paper-i.renal-pharmacology.anti-diuretics","Anti-Diuretics"]]},{"id":"pharmacology.paper-i.hormonal-pharmacology","name":"Hormonal Pharmacology","topics":[["pharmacology.paper-i.hormonal-pharmacology.contraceptives","Contraceptives"],["pharmacology.paper-i.hormonal-pharmacology.corticosteroids","Corticosteroids"],["pharmacology.paper-i.hormonal-pharmacology.diabetes-mellitus-insulin","Diabetes Mellitus - Insulin"],["pharmacology.paper-i.hormonal-pharmacology.diabetes-mellitus-oral-hypoglycemic-agents","Diabetes Mellitus - Oral Hypoglycemic Agents"],["pharmacology.paper-i.hormonal-pharmacology.drugs-acting-on-bone-and-osteoporosis","Drugs Acting on Bone and Osteoporosis"],["pharmacology.paper-i.hormonal-pharmacology.gonadal-hormones","Gonadal Hormones"],["pharmacology.paper-i.hormonal-pharmacology.hypothalamic-pituitary-axis-hormones","Hypothalamic Pituitary Axis Hormones"],["pharmacology.paper-i.hormonal-pharmacology.thyroid-and-anti-thyroid-drugs","Thyroid and Anti-Thyroid Drugs"]]},{"id":"pharmacology.paper-i.anti-microbial-pharmacology","name":"Anti-Microbial Pharmacology","topics":[["pharmacology.paper-i.anti-microbial-pharmacology.anti-fungals","Anti Fungals"],["pharmacology.paper-i.anti-microbial-pharmacology.anti-protozoans","Anti Protozoans"],["pharmacology.paper-i.anti-microbial-pharmacology.anti-viral-drugs","Anti Viral Drugs"],["pharmacology.paper-i.anti-microbial-pharmacology.anthelmintics-and-scabies","Anthelmintics and Scabies"],["pharmacology.paper-i.anti-microbial-pharmacology.antimicrobials-choice-properties-and-resistance","Antimicrobials - Choice, Properties and Resistance"],["pharmacology.paper-i.anti-microbial-pharmacology.cell-wall-and-cell-membrane-inhibitors-part-1","Cell Wall and Cell Membrane Inhibitors Part 1"],["pharmacology.paper-i.anti-microbial-pharmacology.cell-wall-and-cell-membrane-inhibitors-part-2","Cell Wall and Cell Membrane Inhibitors Part 2"],["pharmacology.paper-i.anti-microbial-pharmacology.dna-and-nucleic-acid-inhibitors","DNA and Nucleic Acid Inhibitors"],["pharmacology.paper-i.anti-microbial-pharmacology.folic-acid-inhibitors","Folic Acid Inhibitors"],["pharmacology.paper-i.anti-microbial-pharmacology.mycobacterial-infection-leprosy-and-mac","Mycobacterial Infection - Leprosy and MAC"],["pharmacology.paper-i.anti-microbial-pharmacology.mycobacterial-infection-tuberculosis","Mycobacterial Infection - Tuberculosis"],["pharmacology.paper-i.anti-microbial-pharmacology.protein-synthesis-inhibitors","Protein Synthesis Inhibitors"]]},{"id":"pharmacology.paper-i.miscellaneous-pharmacology","name":"Miscellaneous Pharmacology","topics":[["pharmacology.paper-i.miscellaneous-pharmacology.immunosuppressant-drugs","Immunosuppressant Drugs"],["pharmacology.paper-i.miscellaneous-pharmacology.drugs-acting-on-skin-and-mucous-membranes","Drugs Acting on Skin and Mucous Membranes"],["pharmacology.paper-i.miscellaneous-pharmacology.antiseptics-disinfectants-and-ectoparasiticides","Antiseptics, Disinfectants and Ectoparasiticides"],["pharmacology.paper-i.miscellaneous-pharmacology.environmental-toxicology-poisonings-chelating-agents-bites-and-stings","Environmental Toxicology, Poisonings, Chelating Agents, Bites and Stings"],["pharmacology.paper-i.miscellaneous-pharmacology.vitamins-dietary-supplements-and-nutraceuticals-herbal-medicines","Vitamins; Dietary Supplements and Nutraceuticals; Herbal Medicines"],["pharmacology.paper-i.miscellaneous-pharmacology.vaccines-antisera-and-immunoglobulins","Vaccines, Antisera and Immunoglobulins"],["pharmacology.paper-i.miscellaneous-pharmacology.drug-interactions","Drug Interactions"]]},{"id":"pharmacology.paper-i.aetcom","name":"AETCOM","topics":[["pharmacology.paper-i.aetcom.aetcom-2-2-main","AETCOM 2.2 (Main)"],["pharmacology.paper-i.aetcom.aetcom-2-3","AETCOM 2.3"]]}]},{"name":"Paper II","units":[{"id":"pharmacology.paper-ii.aetcom-2-5","name":"AETCOM 2.5","topics":[]},{"id":"pharmacology.paper-ii.pns-pharmacology","name":"PNS Pharmacology","topics":[["pharmacology.paper-ii.pns-pharmacology.local-anesthetics","Local Anesthetics"],["pharmacology.paper-ii.pns-pharmacology.skeletal-muscle-relaxants","Skeletal Muscle Relaxants"]]},{"id":"pharmacology.paper-ii.cns-pharmacology","name":"CNS Pharmacology","topics":[["pharmacology.paper-ii.cns-pharmacology.alcohols","Alcohols"],["pharmacology.paper-ii.cns-pharmacology.anti-depressants","Anti Depressants"],["pharmacology.paper-ii.cns-pharmacology.anti-epileptics","Anti Epileptics"],["pharmacology.paper-ii.cns-pharmacology.anti-psychotics","Anti Psychotics"],["pharmacology.paper-ii.cns-pharmacology.general-anesthetics","General Anesthetics"],["pharmacology.paper-ii.cns-pharmacology.mood-stabilizers","Mood Stabilizers"],["pharmacology.paper-ii.cns-pharmacology.opioids","Opioids"],["pharmacology.paper-ii.cns-pharmacology.parkinson-s-disease-other-motor-neuron-disease","Parkinson's Disease & Other Motor Neuron Disease"],["pharmacology.paper-ii.cns-pharmacology.sedative-hypnotic-drugs-for-insomnia","Sedative Hypnotic Drugs for Insomnia"]]},{"id":"pharmacology.paper-ii.cvs-pharmacology","name":"CVS Pharmacology","topics":[["pharmacology.paper-ii.cvs-pharmacology.anti-anginal","Anti Anginal"],["pharmacology.paper-ii.cvs-pharmacology.arrhythmia","Arrhythmia"],["pharmacology.paper-ii.cvs-pharmacology.calcium-channel-blockers","Calcium Channel Blockers"],["pharmacology.paper-ii.cvs-pharmacology.drugs-for-chronic-heart-failure","Drugs for Chronic Heart Failure"],["pharmacology.paper-ii.cvs-pharmacology.hypertension","Hypertension"],["pharmacology.paper-ii.cvs-pharmacology.inotropic-drugs-digoxin","Inotropic Drugs & Digoxin"],["pharmacology.paper-ii.cvs-pharmacology.myocardial-infarction","Myocardial Infarction"],["pharmacology.paper-ii.cvs-pharmacology.raas-inhibitors","RAAS Inhibitors"],["pharmacology.paper-ii.cvs-pharmacology.vasodilators","Vasodilators"]]},{"id":"pharmacology.paper-ii.blood-forming-pharmacology","name":"Blood Forming Pharmacology","topics":[["pharmacology.paper-ii.blood-forming-pharmacology.anti-platelets-pro-platelets-drugs","Anti Platelets & Pro Platelets Drugs"],["pharmacology.paper-ii.blood-forming-pharmacology.hematinic-iron-and-chelators","Hematinic - Iron and Chelators"],["pharmacology.paper-ii.blood-forming-pharmacology.hypolipidemic-drugs","Hypolipidemic Drugs"],["pharmacology.paper-ii.blood-forming-pharmacology.oral-anticoagulants","Oral Anticoagulants"],["pharmacology.paper-ii.blood-forming-pharmacology.parenteral-anticoagulants","Parenteral Anticoagulants"],["pharmacology.paper-ii.blood-forming-pharmacology.thrombolytics-and-anti-thrombolytics","Thrombolytics and Anti-thrombolytics"]]},{"id":"pharmacology.paper-ii.autacoids","name":"Autacoids","topics":[["pharmacology.paper-ii.autacoids.histamine","Histamine"],["pharmacology.paper-ii.autacoids.serotonin","Serotonin"],["pharmacology.paper-ii.autacoids.prostaglandins","Prostaglandins"],["pharmacology.paper-ii.autacoids.nsaids","NSAIDs"],["pharmacology.paper-ii.autacoids.anti-rheumatic","Anti Rheumatic"],["pharmacology.paper-ii.autacoids.anti-gout","Anti Gout"]]},{"id":"pharmacology.paper-ii.anti-cancer-pharmacology","name":"Anti-Cancer Pharmacology","topics":[["pharmacology.paper-ii.anti-cancer-pharmacology.anticancer-1","Anticancer 1"],["pharmacology.paper-ii.anti-cancer-pharmacology.anticancer-2","Anticancer 2"],["pharmacology.paper-ii.anti-cancer-pharmacology.targeted-therapy","Targeted Therapy"],["pharmacology.paper-ii.anti-cancer-pharmacology.monoclonal-antibodies","Monoclonal Antibodies"]]},{"id":"pharmacology.paper-ii.gi-pharmacology","name":"GI Pharmacology","topics":[["pharmacology.paper-ii.gi-pharmacology.git-1","GIT 1"],["pharmacology.paper-ii.gi-pharmacology.git-2","GIT 2"]]}]}]},{"name":"Microbiology","papers":[{"name":"Paper I","units":[{"id":"microbiology.paper-i.foundations-of-medical-microbiology","name":"Foundations of Medical Microbiology","topics":[]},{"id":"microbiology.paper-i.bacterial-structure-growth-and-culture","name":"Bacterial Structure, Growth and Culture","topics":[]},{"id":"microbiology.paper-i.sterilisation-disinfection-and-infection-prevention","name":"Sterilisation, Disinfection and Infection Prevention","topics":[]},{"id":"microbiology.paper-i.bacterial-genetics-pathogenesis-and-antimicrobial-agents","name":"Bacterial Genetics, Pathogenesis and Antimicrobial Agents","topics":[]},{"id":"microbiology.paper-i.immunology-fundamentals-and-immune-mechanisms","name":"Immunology – Fundamentals and Immune Mechanisms","topics":[]},{"id":"microbiology.paper-i.immunopathology-immunodiagnosis-and-immunoprophylaxis","name":"Immunopathology, Immunodiagnosis and Immunoprophylaxis","topics":[]},{"id":"microbiology.paper-i.systematic-bacteriology","name":"Systematic Bacteriology","topics":[]},{"id":"microbiology.paper-i.clinical-microbiology-and-laboratory-diagnosis","name":"Clinical Microbiology and Laboratory Diagnosis","topics":[]}]},{"name":"Paper II","units":[{"id":"microbiology.paper-ii.general-virology-and-dna-viruses","name":"General Virology and DNA Viruses","topics":[]},{"id":"microbiology.paper-ii.rna-viruses-and-clinically-important-viral-infections","name":"RNA Viruses and Clinically Important Viral Infections","topics":[]},{"id":"microbiology.paper-ii.hepatitis-viruses-hiv-and-oncogenic-viruses","name":"Hepatitis Viruses, HIV and Oncogenic Viruses","topics":[]},{"id":"microbiology.paper-ii.protozoal-infections","name":"Protozoal Infections","topics":[]},{"id":"microbiology.paper-ii.malaria-and-tissue-protozoa","name":"Malaria and Tissue Protozoa","topics":[]},{"id":"microbiology.paper-ii.cestodes-and-trematodes","name":"Cestodes and Trematodes","topics":[]},{"id":"microbiology.paper-ii.nematodes-and-medical-entomology","name":"Nematodes and Medical Entomology","topics":[]},{"id":"microbiology.paper-ii.general-and-superficial-mycology","name":"General and Superficial Mycology","topics":[]},{"id":"microbiology.paper-ii.systemic-and-opportunistic-mycoses","name":"Systemic and Opportunistic Mycoses","topics":[]},{"id":"microbiology.paper-ii.antifungal-agents","name":"Antifungal Agents","topics":[]}]}]}];
+const $=id=>document.getElementById(id);
+const COLORS=['var(--blue)','var(--mono)','var(--blue2)'];
+const KEY='mbbs-syllabus-v1';
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
+let items=store.get(KEY)||{};            // id -> {v:0|1, t:ms}
+const ui=Object.assign({s:0,p:0,f:'all',open:{}},store.get(KEY+'-ui')||{});
+const saveUI=()=>store.set(KEY+'-ui',ui);
+const done=id=>items[id]?.v===1;
+const leaves=u=>u.topics.length?u.topics.map(t=>t[0]):[u.id];
+const stat=ids=>[ids.filter(done).length,ids.length];
+const subjectIds=s=>s.papers.flatMap(p=>p.units.flatMap(leaves));
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const CHECK='<svg viewBox="0 0 14 14"><path d="m2.5 7.5 3 3 6-7"/></svg>';
+
+/* greeting and exam countdown; months are 0-based, so 0 is January */
+const EXAMS=[[0,0,11],[0,1,13],[1,0,16],[1,1,18],[2,0,20],[2,1,22]].map(([s,p,d])=>({s,p,date:new Date(2027,0,d)}));
+const examName=x=>`${DATA[x.s].name} ${DATA[x.s].papers[x.p].name}`;
+const daysTo=d=>{const n=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
+EXAMS.forEach(x=>{
+ const b=el('button','exam');
+ b.append(el('strong',null,DATA[x.s].name),el('small',null,`${DATA[x.s].papers[x.p].name}, ${x.date.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}`),el('b'),el('small','left'),el('span','bar'));
+ b.lastChild.append(el('i'));
+ b.onclick=()=>{go({s:x.s,p:x.p,f:'all'});$('subjects').scrollIntoView({behavior:'smooth',block:'start'})};
+ x.node=b;$('exams').append(b);
+});
+function clock(){
+ const h=new Date().getHours();
+ $('greet').textContent=h>=5&&h<12?'Good morning,':h>=12&&h<17?'Good afternoon,':'Good evening,';
+ const next=EXAMS.find(x=>daysTo(x.date)>=0);
+ for(const x of EXAMS){
+  const d=daysTo(x.date),b=x.node;
+  b.classList.toggle('next',x===next);b.classList.toggle('past',d<0);
+  b.querySelector('b').textContent=d<0?'✓':d;
+  b.querySelector('.left').textContent=d<0?'Written':d===0?'Exam today':d===1?'day left':'days left';
+  const [a,n]=stat(DATA[x.s].papers[x.p].units.flatMap(leaves));
+  b.querySelector('i').style.transform=`scaleX(${a/n})`;
+  b.setAttribute('aria-label',`${examName(x)}, ${x.date.toDateString()}, ${d<0?'written':d+' days left'}, ${a} of ${n} done`);
+ }
+ if(!next)return void($('nextline').textContent='All six papers are written. Well done.');
+ const d=daysTo(next.date),[a,n]=stat(DATA[next.s].papers[next.p].units.flatMap(leaves));
+ $('nextline').textContent=`${examName(next)} is ${d===0?'today':d===1?'tomorrow':`in ${d} days`}. ${n-a?`${n-a} left to cover.`:'You have covered all of it.'}`;
+}
+setInterval(clock,60000);
+document.addEventListener('visibilitychange',()=>document.hidden||clock());
+
+/* rings */
+const R=[106,85,64];
+$('ringsvg').innerHTML=R.map((r,i)=>`<g class="r${i}" stroke="${COLORS[i]}" style="stroke:${COLORS[i]}"><circle class="track" cx="118" cy="118" r="${r}"/><circle class="arc" cx="118" cy="118" r="${r}" stroke-dasharray="${2*Math.PI*r}" stroke-dashoffset="${2*Math.PI*r}"/></g>`).join('');
+DATA.forEach((s,i)=>{
+ const b=el('button');b.style.setProperty('--c',COLORS[i]);
+ b.innerHTML='<span class="dot"></span><span><strong></strong><small></small></span><em></em>';
+ b.querySelector('strong').textContent=s.name;
+ b.onclick=()=>{go({s:i,p:0});$('subjects').scrollIntoView({behavior:'smooth',block:'center'})};
+ b.onpointerenter=b.onfocus=()=>$('rings').className='rings f'+i;
+ b.onpointerleave=b.onblur=()=>$('rings').className='rings';
+ $('legend').append(b);
+});
+let shown=0,raf;
+function summary(){
+ let d=0,n=0;
+ DATA.forEach((s,i)=>{
+  const [a,b]=stat(subjectIds(s));d+=a;n+=b;
+  const arc=document.querySelector(`.r${i} .arc`),c=2*Math.PI*R[i];
+  arc.style.strokeDashoffset=c*(1-a/b);arc.style.opacity=a?1:0;
+  const btn=$('legend').children[i];
+  btn.querySelector('small').textContent=`${a} of ${b} ${s.name==='Microbiology'?'units':'topics'}`;
+  btn.querySelector('em').textContent=Math.floor(100*a/b)+'%';
+ });
+ const to=Math.floor(100*d/n),from=shown,t0=performance.now();
+ $('count').textContent=`${d} of ${n} done`;
+ cancelAnimationFrame(raf);
+ (function step(t){const k=Math.max(0,Math.min(1,(t-t0)/700));shown=Math.round(from+(to-from)*(1-(1-k)**3));$('pct').textContent=shown+'%';if(k<1)raf=requestAnimationFrame(step)})(t0);
+}
+
+/* segmented controls with a stretching lens */
+function seg(id,labels,current,pick){
+ const box=$(id);
+ if(box.children.length!==labels.length+1){
+  box.replaceChildren(el('span','lens'),...labels.map((l,i)=>{const b=el('button',null,l);b.onclick=()=>b.pick();return b}));
+ }
+ [...box.children].slice(1).forEach((b,i)=>{b.textContent=labels[i];b.pick=()=>pick(i);b.setAttribute('aria-pressed',i===current)});
+ lens(box,true);
+}
+function lens(box,animate){
+ const l=box.firstChild,b=box.querySelector('[aria-pressed="true"]');if(!b)return;
+ const x=b.offsetLeft,w=b.offsetWidth,px=l._x,pw=l._w;
+ l.style.width=w+'px';l.style.transform=`translateX(${x}px)`;l._x=x;l._w=w;
+ if(animate&&px!=null&&px!==x&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const lo=Math.min(x,px),span=Math.max(x+w,px+pw)-lo;
+  l.animate([{transform:`translateX(${px}px)`,width:pw+'px'},{transform:`translateX(${lo}px) scaleY(.84)`,width:span+'px',offset:.42},{transform:`translateX(${x}px)`,width:w+'px'}],{duration:520,easing:'cubic-bezier(.3,.9,.3,1)'});
+ }
+}
+const lenses=()=>['subjects','papers','filters'].forEach(i=>lens($(i),false));
+addEventListener('resize',lenses);document.fonts?.ready.then(lenses);
+const FILTERS=[['all','All'],['left','Left'],['done','Done']];
+function controls(){
+ const small=innerWidth<380;
+ seg('subjects',DATA.map(s=>small?s.name.slice(0,s.name.startsWith('Path')?5:6)+'.':s.name),ui.s,i=>go({s:i,p:0}));
+ seg('papers',DATA[ui.s].papers.map(p=>p.name),ui.p,i=>go({p:i}));
+ seg('filters',FILTERS.map(f=>f[1]),FILTERS.findIndex(f=>f[0]===ui.f),i=>go({f:FILTERS[i][0]}));
+}
+function go(change){Object.assign(ui,change);saveUI();if($('q').value)$('q').value='';controls();render(true)}
+
+/* list */
+let rows=[];  // live nodes to refresh in place
+function render(animate){
+ const q=$('q').value.trim().toLowerCase(),list=$('list');list.replaceChildren();rows=[];
+ const sources=q?DATA.flatMap(s=>s.papers.map(p=>[s,p,`${s.name}, ${p.name}`])):[[DATA[ui.s],DATA[ui.s].papers[ui.p],null]];
+ const keep=id=>ui.f==='all'||(ui.f==='done')===done(id);
+ let i=0;
+ for(const [s,p,title] of sources){
+  const group=el('section','group glass');
+  if(title)group.append(el('h2',null,title));
+  let count=0;
+  for(const u of p.units){
+   const unitHit=!q||u.name.toLowerCase().includes(q);
+   const topics=u.topics.filter(t=>(unitHit||t[1].toLowerCase().includes(q))&&keep(t[0]));
+   if(u.topics.length?!topics.length:!(unitHit&&keep(u.id)))continue;
+   group.append(unitNode(u,topics,!!q));count++;
+  }
+  if(!count)continue;
+  if(animate){group.classList.add('enter');group.style.setProperty('--i',i++)}
+  list.append(group);
+ }
+ if(!list.children.length){
+  const e=el('div','empty glass');
+  const [t,d]=q?['No matches','Try a shorter word, or set Show to All.']:ui.f==='done'?['Nothing done here yet','Switch to All and tick your first topic.']:['All done in this paper','Switch to All to review it.'];
+  e.append(el('b',null,t),d);list.append(e);
+ }
+ refresh();
+}
+function unitNode(u,topics,searching){
+ const node=el('div','unit'),head=el('div','head'),chk=el('button','chk'),open=el(u.topics.length?'button':'div','open');
+ chk.innerHTML=CHECK;chk.setAttribute('role','checkbox');chk.setAttribute('aria-label',u.name);
+ chk.onclick=()=>toggle(leaves(u),!leaves(u).every(done),chk,u.name);
+ open.append(el('span','t',u.name));head.append(chk,open);node.append(head);
+ const r={node,chk,u,checks:[]};rows.push(r);
+ if(u.topics.length){
+  r.n=el('span','n');r.bar=el('span','bar');r.bar.append(el('i'));
+  open.append(r.n,r.bar);
+  open.insertAdjacentHTML('beforeend','<svg class="chev" width="9" height="14" viewBox="0 0 9 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 5 5-5 5"/></svg>');
+  const body=el('div','body'),inner=el('div'),grid=el('div','topics');
+  for(const [id,name] of topics){
+   const b=el('button','topic');b.setAttribute('role','checkbox');
+   const c=el('span','chk');c.innerHTML=CHECK;const w=el('span');w.append(el('span','t',name));b.append(c,w);
+   b.onclick=()=>toggle([id],!done(id),c);
+   grid.append(b);r.checks.push([id,b]);
+  }
+  inner.append(grid);body.append(inner);node.append(body);
+  const set=o=>{node.classList.toggle('is-open',o);open.setAttribute('aria-expanded',o)};
+  set(searching||!!ui.open[u.id]);
+  open.onclick=()=>{const o=!node.classList.contains('is-open');set(o);ui.open[u.id]=o;saveUI()};
+ }else chk.style.marginBlock='15px';
+ return node;
+}
+function refresh(){
+ for(const r of rows){
+  const [a,b]=stat(leaves(r.u));
+  r.chk.setAttribute('aria-checked',a===b?'true':a?'mixed':'false');
+  r.node.classList.toggle('complete',a===b);
+  if(r.n){r.n.textContent=`${a} of ${b}`;r.bar.firstChild.style.transform=`scaleX(${a/b})`}
+  for(const [id,n] of r.checks)n.setAttribute('aria-checked',done(id));
+ }
+ summary();clock();
+}
+
+/* toggling, undo */
+let undoState,toastTimer;
+function toast(text,undo){
+ $('msg').textContent=text;undoState=undo;$('undo').hidden=!undo;$('toast').dataset.open=true;
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').dataset.open=false,5000);
+}
+function toggle(ids,value,mark,unitName){
+ const changed=ids.filter(id=>done(id)!==value);
+ write(changed,value);
+ if(value&&mark){mark.classList.remove('pop');void mark.offsetWidth;mark.classList.add('pop');
+  const rip=el('span','ripple'),host=mark.parentElement;host.style.position='relative';
+  rip.style.left=mark.offsetLeft+mark.offsetWidth/2-13+'px';rip.style.top=mark.offsetTop+mark.offsetHeight/2-13+'px';
+  host.append(rip);setTimeout(()=>rip.remove(),650)}
+ refresh();
+ if(unitName&&changed.length>1)toast(`${value?'Marked':'Cleared'} ${changed.length} topics`,()=>{write(changed,!value);refresh()});
+}
+$('undo').onclick=()=>{undoState?.();$('toast').dataset.open=false};
+
+/* saving: this browser first, then the account copy so other devices see it */
+let doc=null,ready=false,exists=false,pending={},busy=false;
+let who=store.get(KEY+'-name')||{v:'',t:0},whoDirty=false,nameTimer;
+$('name').value=who.v;
+const sizeName=()=>{if(!CSS.supports('field-sizing','content'))$('name').size=Math.max(3,($('name').value||$('name').placeholder).length)};
+sizeName();
+$('name').oninput=()=>{who={v:$('name').value.trim(),t:Date.now()};whoDirty=true;store.set(KEY+'-name',who);sizeName();clearTimeout(nameTimer);nameTimer=setTimeout(()=>doc&&flush(),700)};
+$('name').onkeydown=e=>{if(e.key==='Enter')$('name').blur()};
+const status=t=>$('status').textContent=t;
+function write(ids,value){
+ const t=Date.now();
+ for(const id of ids){items[id]={v:value?1:0,t};pending[id]=items[id]}
+ const ok=store.set(KEY,items);
+ if(doc)flush();else status(ok?'Saved in this browser':'This browser is blocking storage. Download a backup.');
+}
+async function flush(){
+ if(!ready||busy||!(Object.keys(pending).length||whoDirty))return;
+ busy=true;const batch=pending,named=whoDirty;pending={};whoDirty=false;status('Saving…');
+ try{
+  if(exists)await doc.update(named?{items:batch,name:who}:{items:batch});else{await doc.set({items,name:who});exists=true}
+  status('Saved to your account');
+ }catch(e){
+  pending=Object.assign(batch,pending);whoDirty=whoDirty||named;status('Not synced yet. Kept in this browser.');
+  busy=false;setTimeout(flush,8000);return;
+ }
+ busy=false;flush();
+}
+function merge(remote){
+ let changed=false;
+ for(const [id,v] of Object.entries(remote))if(v&&typeof v.t==='number'&&(!items[id]||v.t>items[id].t)){items[id]={v:v.v?1:0,t:v.t};delete pending[id];changed=true}
+ if(changed){store.set(KEY,items);refresh()}
+}
+async function connect(){
+ const local=()=>status(store.set(KEY,items)?'Saved in this browser':'This browser is blocking storage. Download a backup.');
+ if(!window.claude?.use)return local();
+ try{
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+  const uid=await user?.id();
+  if(!db||!uid)return local();
+  doc=db.doc(`data/users/${uid}/progress`);
+  const slow=setTimeout(()=>status('Can’t reach your saved copy yet. Kept in this browser.'),10000);
+  doc.onSnapshot(snap=>{
+   const remote=snap.exists?snap.data().items||{}:{};
+   merge(remote);
+   const rn=snap.exists?snap.data().name:null;
+   if(rn&&typeof rn.v==='string'&&rn.t>who.t){who={v:rn.v,t:rn.t};whoDirty=false;store.set(KEY+'-name',who);if(document.activeElement!==$('name')){$('name').value=who.v;sizeName()}}
+   if(snap.metadata.fromCache)return;
+   clearTimeout(slow);exists=snap.exists;
+   if(!ready){ready=true;
+    for(const [id,v] of Object.entries(items))if(!remote[id]||v.t>remote[id].t)pending[id]=v;
+    if(who.t>(rn?.t||0))whoDirty=true;
+    status('Saved to your account');flush()}
+  },()=>{clearTimeout(slow);doc=null;local()});
+ }catch{local()}
+}
+
+/* backup */
+const menu=$('menu');
+const openMenu=o=>{menu.dataset.open=o;$('more').setAttribute('aria-expanded',o)};
+$('more').onclick=e=>{e.stopPropagation();openMenu(menu.dataset.open!=='true')};
+addEventListener('click',e=>{if(!menu.contains(e.target))openMenu(false)});
+$('export').onclick=async()=>{
+ openMenu(false);
+ const filename='syllabus-backup.json',data=JSON.stringify({items});
+ try{
+  if(window.claude?.use){const d=await claude.use('downloads');if(!d)return toast('Downloads aren’t available in this view');await d.save({filename,data})}
+  else{const a=el('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click()}
+ }catch{toast('Backup wasn’t downloaded')}
+};
+$('import').onclick=()=>{openMenu(false);$('file').click()};
+$('file').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{
+  const inc=JSON.parse(await f.text()).items;
+  const ids=Object.keys(inc).filter(k=>/^[a-z0-9.-]+$/.test(k));
+  if(!ids.length)throw 0;
+  const on=ids.filter(k=>inc[k].v===1&&!done(k));
+  write(on,true);refresh();toast(`Restored ${on.length} ticks`,()=>{write(on,false);refresh()});
+ }catch{toast('That file isn’t a syllabus backup')}
+};
+
+/* theme, search, keys */
+const root=document.documentElement;
+if(ui.theme)root.dataset.theme=ui.theme;
+$('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+ const flip=()=>{root.dataset.theme=ui.theme=dark?'light':'dark';saveUI()};
+ document.startViewTransition?document.startViewTransition(flip):flip()};
+$('q').oninput=()=>render(false);
+addEventListener('keydown',e=>{
+ if(e.key==='/'&&document.activeElement!==$('q')){e.preventDefault();$('q').focus()}
+ if(e.key==='Escape'){openMenu(false);if($('q').value){$('q').value='';render(false)}}
+});
+addEventListener('storage',e=>{if(e.key===KEY){items=JSON.parse(e.newValue)||items;refresh()}});
+
+controls();render(true);connect();
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});</script>
+</body>
+</html>
